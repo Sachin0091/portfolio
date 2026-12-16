@@ -7,7 +7,7 @@
   --surface: #0e1627;
   --card: #111b2e;
   --ink: #e6edf7;
-  --muted: #94a3b8;
+  --muted: #a7b4c7;
   --line: #1d2940;
   --line-strong: #2d3d5c;
   --accent: #22d3ee;
@@ -276,7 +276,7 @@ section[id] {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 72px;
-  align-items: center;
+  align-items: start;
 }
 .hero h1 {
   font-size: clamp(44px, 5.6vw, 76px);
@@ -465,25 +465,8 @@ section[id] {
   padding: 28px;
   flex: 1;
 }
-.is-lead /* Pointer-following light on cards (position set by spotlightHandlers). */
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(34 211 238 / 0.07), transparent 60%);
-  transition: opacity 300ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .spotlight:hover::before {
-    opacity: 1;
-  }
-}
-.project-body {
+.is-lead .project-body {
   padding: 40px;
-  justify-content: center;
 }
 .project-body h3 {
   font-size: 24px;
@@ -1103,23 +1086,7 @@ section[id] {
     grid-column: auto;
   }
   .is-lead .project-body,
-  /* Pointer-following light on cards (position set by spotlightHandlers). */
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(34 211 238 / 0.07), transparent 60%);
-  transition: opacity 300ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .spotlight:hover::before {
-    opacity: 1;
-  }
-}
-.project-body {
+  .project-body {
     padding: 24px;
   }
   .is-lead .project-body h3 {
