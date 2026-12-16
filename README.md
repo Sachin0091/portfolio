@@ -1,12 +1,13 @@
 # Sachin Gautam — Portfolio
 
-Personal portfolio site for Sachin Gautam (Cybersecurity Student & Associate SOC Analyst), built with Next.js 16 (App Router), TypeScript, and Tailwind CSS v4. Supports light/dark/system theme, is fully SEO-optimized (metadata, sitemap, robots, JSON-LD, OG image), and is ready to deploy on Vercel with the custom domain `sachin01.com.np`.
+Personal portfolio site for Sachin Gautam (Cybersecurity Student & Associate SOC Analyst), built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4 and Framer Motion. Dark navy + cyan theme, Schibsted Grotesk type, SEO-optimized (metadata, sitemap, robots, ProfilePage/Person JSON-LD, OG image), hardened security headers, and Playwright end-to-end tests. Ready to deploy on Vercel with the custom domain `sachin01.com.np`.
 
 ## Stack
 
 - **Next.js 16** (App Router, Turbopack)
 - **Tailwind CSS v4**
-- **next-themes** for light/dark/system mode
+- **Framer Motion** for scroll reveals, count-ups, terminal previews and the nav marker (all off under reduced motion)
+- **Playwright** for end-to-end, SEO, accessibility and security-header tests
 - **lucide-react** for icons
 - All resume content lives in one place: [`src/lib/data.ts`](src/lib/data.ts) — edit that file to update experience, projects, skills, certifications, etc.
 
@@ -18,6 +19,15 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+## Test
+
+```bash
+npx playwright install chromium   # once
+npm run test:e2e                  # builds, starts the site, tests desktop, tablet and mobile
+```
+
+To use an installed Chromium-based browser instead of downloading one, set `CHROMIUM_PATH` (for example to Brave or Chrome).
 
 ## Build
 

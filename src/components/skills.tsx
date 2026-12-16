@@ -1,4 +1,29 @@
-import { Container } from "@/components/container";
-import { SectionHeading } from "@/components/section-heading";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 import { skills } from "@/lib/data";
-export function Skills(){return <section id="skills" className="section-space border-t border-border"><Container><SectionHeading eyebrow="04 / Skills" title="The tools behind the work."/><div className="skills-matrix">{skills.map(group=><div key={group.category}><h3>{group.category}</h3><p>{group.items.join(" · ")}</p></div>)}</div></Container></section>;}
+
+export function Skills() {
+  return (
+    <section id="skills" className="section section-surface" aria-labelledby="skills-title">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2 id="skills-title">Tools and skills</h2>
+          <p>What I use day to day for monitoring, investigation and building tools.</p>
+        </Reveal>
+        <RevealGroup as="dl" className="skill-table">
+          {skills.map((g) => (
+            <RevealItem key={g.category} className="skill-row">
+              <dt>{g.category}</dt>
+              <dd>
+                {g.items.map((item) => (
+                  <span key={item} className="tag">
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </div>
+    </section>
+  );
+}

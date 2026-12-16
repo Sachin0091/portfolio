@@ -1,76 +1,82 @@
 "use client";
+
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-const links = [
-  { href: "#top", label: "Home" },
-  { href: "#about", label: "About me" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Portfolio" },
-  { href: "#contact", label: "Contact me" },
-];
+import { navLinks, site } from "@/lib/data";
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#top");
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const e of entries)
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
       },
-      { rootMargin: "-10% 0px -60% 0px" },
+      { rootMargin: "-30% 0px -60% 0px" },
     );
-    document
-      .querySelectorAll("main section[id]")
-      .forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+    document.querySelectorAll("main section[id]").forEach((s) => observer.observe(s));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
   }, []);
+
   useEffect(() => {
     if (!open) return;
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
   }, [open]);
+
   return (
-    <header className="site-header">
-      <div className="nav-inner">
-        <a
-          href="#top"
-          className="brand"
-          aria-label="Sachin Gautam home"
-          onClick={() => setOpen(false)}
-        >
-          SACHIN<span>.</span>
+    <header className="site-header" data-scrolled={scrolled || open}>
+      <div className="wrap nav-inner">
+        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+          {site.name}
         </a>
         <button
-          className="mobile-toggle"
+          type="button"
+          className="menu-button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          aria-controls="navigation"
-          onClick={() => setOpen(!open)}
+          aria-controls="site-nav"
+          onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
-        <nav
-          id="navigation"
-          className={open ? "navigation is-open" : "navigation"}
-          aria-label="Main navigation"
-        >
-          {links.map((l) => (
+        <nav id="site-nav" aria-label="Main" className={open ? "nav-links is-open" : "nav-links"}>
+          {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              aria-current={active === l.href ? "location" : undefined}
+              aria-current={active === l.href ? "true" : undefined}
               onClick={() => setOpen(false)}
             >
               {l.label}
+              {active === l.href && (
+                <motion.span
+                  layoutId="nav-marker"
+                  className="nav-marker"
+                  aria-hidden="true"
+                  transition={{ type: "spring", duration: 0.45, bounce: 0.15 }}
+                />
+              )}
             </a>
           ))}
+          <a href={`mailto:${site.email}`} className="btn btn-primary" onClick={() => setOpen(false)}>
+            Email Sachin
+          </a>
         </nav>
-        <a href="#contact" className="button-primary nav-hire">
-          Hire me
-        </a>
       </div>
     </header>
   );

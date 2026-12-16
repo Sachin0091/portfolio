@@ -16,9 +16,7 @@ export default function Image() {
           justifyContent: "center",
           padding: "80px",
           background: "#0b1220",
-          backgroundImage:
-            "radial-gradient(circle at 85% 20%, rgba(224,164,88,0.25), transparent 55%)",
-          color: "#ecf1fa",
+          color: "#e6edf7",
           fontFamily: "monospace",
         }}
       >
@@ -27,21 +25,21 @@ export default function Image() {
             display: "flex",
             alignItems: "center",
             gap: 12,
-            color: "#8cafff",
+            color: "#22d3ee",
             fontSize: 28,
             marginBottom: 28,
           }}
         >
           sachin01.com.np
         </div>
-        <div style={{ display: "flex", fontSize: 76, fontWeight: 700 }}>
+        <div style={{ display: "flex", fontSize: 76, fontWeight: 400, letterSpacing: -3 }}>
           {site.name}
         </div>
         <div
           style={{
             display: "flex",
             fontSize: 36,
-            color: "#8cafff",
+            color: "#22d3ee",
             marginTop: 20,
           }}
         >
@@ -51,7 +49,7 @@ export default function Image() {
           style={{
             display: "flex",
             fontSize: 24,
-            color: "#a8b6cc",
+            color: "#94a3b8",
             marginTop: 32,
             maxWidth: 900,
           }}

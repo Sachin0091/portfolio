@@ -1,12 +1,35 @@
-import { Container } from "@/components/container";
-import { SectionHeading } from "@/components/section-heading";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 import { experience } from "@/lib/data";
+
 export function Experience() {
-  return <section id="experience" className="section-space border-t border-border"><Container>
-    <SectionHeading eyebrow="02 / Experience" title="Hands-on security work." />
-    <div>{experience.map((job) => <article key={job.title} className="experience-row">
-      <div><p className="font-mono text-sm text-muted-foreground">{job.start} — {job.end}</p><p className="mt-3 text-sm text-muted-foreground">{job.location}</p></div>
-      <div><h3 className="text-2xl font-semibold tracking-tight">{job.title}</h3><p className="mt-2 text-base text-accent">{job.company}</p><ul className="mt-5 grid gap-3">{job.points.map(point => <li key={point} className="flex gap-3 text-base leading-relaxed text-muted-foreground"><span aria-hidden="true" className="mt-3 h-1 w-1 shrink-0 rounded-full bg-accent" />{point}</li>)}</ul></div>
-    </article>)}</div>
-  </Container></section>;
+  return (
+    <section id="experience" className="section" aria-labelledby="experience-title">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2 id="experience-title">Experience in security operations</h2>
+          <p>Three roles since April 2025, from lab penetration testing to client monitoring in a 24/7 SOC.</p>
+        </Reveal>
+        <RevealGroup>
+          {experience.map((job) => (
+            <RevealItem as="article" key={job.title} className="role">
+              <p className="role-dates mono">
+                {job.start} – {job.end}
+              </p>
+              <div>
+                <h3>{job.title}</h3>
+                <p className="role-org">
+                  {job.company} · {job.location}
+                </p>
+                <ul>
+                  {job.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </div>
+    </section>
+  );
 }

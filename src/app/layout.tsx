@@ -1,23 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
-import { site } from "@/lib/data";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { site, skills } from "@/lib/data";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const sans = Schibsted_Grotesk({
+  variable: "--font-sans-face",
   subsets: ["latin"],
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const mono = JetBrains_Mono({
+  variable: "--font-mono-face",
   subsets: ["latin"],
   display: "swap",
 });
@@ -25,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} - ${site.role}`,
+    default: `${site.name} - SOC Analyst & Threat Hunter in Kathmandu, Nepal`,
     template: `%s - ${site.name}`,
   },
   description: site.summary,
@@ -85,27 +78,65 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#111111" },
-    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+    { media: "(prefers-color-scheme: light)", color: "#0b1220" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
   ],
   colorScheme: "dark",
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const person = {
   "@type": "Person",
+  "@id": `${site.url}/#person`,
   name: site.name,
   url: site.url,
+  image: `${site.url}/profile.jpg`,
   email: `mailto:${site.email}`,
-  jobTitle: site.role,
+  jobTitle: "Cybersecurity Analyst",
   description: site.summary,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kathmandu",
-    addressCountry: "NP",
+  address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Presidential Graduate School" },
+  knowsAbout: [
+    "Security Operations Center",
+    "SIEM",
+    "Threat hunting",
+    "Incident response",
+    "MITRE ATT&CK",
+    "OSINT",
+    "Digital forensics",
+    "Python",
+  ],
+  hasOccupation: {
+    "@type": "Occupation",
+    name: "SOC Analyst",
+    skills: skills.flatMap((g) => g.items).join(", "),
   },
   sameAs: [site.social.github, site.social.linkedin, site.social.tryhackme],
 };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${site.url}/#profile`,
+      url: site.url,
+      name: `${site.name} - ${site.role}`,
+      inLanguage: "en",
+      mainEntity: { "@id": `${site.url}/#person` },
+    },
+    person,
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      publisher: { "@id": `${site.url}/#person` },
+    },
+  ],
+};
+
+// Escape "<" so no data value can close the script element early.
+const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
 export default function RootLayout({
   children,
@@ -115,29 +146,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} ${manrope.variable} h-full antialiased`}
+      className={`${sans.variable} ${mono.variable} antialiased`}
       data-scroll-behavior="smooth"
     >
       <head>
-        {process.env.NODE_ENV === "development" && (
-          <script
-            src="https://mcp.figma.com/mcp/html-to-design/capture.js"
-            async
-          />
-        )}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdHtml }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
-          <a href="#main-content" className="skip-link">
-            Skip to content
-          </a>
-          {children}
-        </ThemeProvider>
+      <body>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        {children}
       </body>
     </html>
   );
